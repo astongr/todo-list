@@ -1,10 +1,69 @@
+:root {
+  --gradient-start: #1e1b4b;
+  --gradient-end: #7c3aed;
+  --accent-colour: #7c3aed;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+body {
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
+}
+
+#projects-list {
+  list-style: none;
+}
+
+#projects-list li {
+  padding: 0.5rem;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+#projects-list li:hover {
+  color: var(--accent-colour);
+}
+
 #projects-list li.selected {
-  background-color: brown;
+  background-color: rgb(124 58 237 / 0.12);
+  color: var(--accent-colour);
   font-weight: 700;
+}
+
+#card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  width: min(90vw, 1000px);
+  height: min(85vh, 600px);
+  background-color: rgb(255 255 255 / 0.85);
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+#sidebar {
+  background-color: rgb(255 255 255 / 0.4);
+  padding: 1.5rem;
+}
+
+#sidebar h2 {
+  border-bottom: 2px solid var(--accent-colour);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+#main {
+  padding: 1.5rem;
 }
