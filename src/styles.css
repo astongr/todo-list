@@ -23,6 +23,8 @@ body {
   );
 }
 
+/* id's */
+
 #projects-list {
   list-style: none;
 }
@@ -58,6 +60,8 @@ body {
 }
 
 #sidebar {
+  display: flex;
+  flex-direction: column;
   background-color: rgb(255 255 255 / 0.4);
   padding: 1.5rem;
 }
@@ -69,7 +73,13 @@ body {
 }
 
 #main {
+  display: flex;
+  flex-direction: column;
   padding: 1.5rem;
+}
+
+#todos-view {
+  flex-grow: 1;
 }
 
 #main h2 {
@@ -83,6 +93,34 @@ body {
   align-items: center;
   gap: 1rem;
 }
+
+#project-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#create-todo-button {
+  align-self: flex-start;
+}
+
+#create-project-button {
+  margin-top: auto;
+  align-self: center;
+}
+
+dialog {
+  margin: auto;
+  padding: 1.5rem;
+  border-radius: 30px;
+  border: none;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+/* classes */
 
 .todo-title {
   flex-grow: 1;
@@ -124,4 +162,24 @@ body {
   color: #4b5563;
   font-style: italic;
   padding-left: 0.75rem;
+}
+
+.primary-button {
+  background-color: var(--accent-colour);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgb(124 58 237 / 0.4);
 }
