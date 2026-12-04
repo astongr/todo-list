@@ -43,6 +43,10 @@ body {
   font-weight: 700;
 }
 
+#todo-list {
+  list-style: none;
+}
+
 #card {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -66,4 +70,58 @@ body {
 
 #main {
   padding: 1.5rem;
+}
+
+#main h2 {
+  margin-bottom: 1rem;
+}
+
+#todo-list li {
+  padding: 0.75rem;
+  border-bottom: 1px solid rgb(0 0 0 / 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.todo-title {
+  flex-grow: 1;
+}
+
+.tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 30px;
+  font-size: small;
+  text-transform: uppercase;
+  color: #111827;
+}
+
+.priority-high {
+  background-color: #f87171;
+}
+
+.priority-medium {
+  background-color: #fb923c;
+}
+
+.priority-low {
+  background-color: #4ade80;
+}
+
+.due-date {
+  background-color: #93c5fd;
+}
+
+.completed {
+  opacity: 0.6;
+}
+
+.completed .todo-title {
+  text-decoration: line-through;
+}
+
+.empty-message {
+  color: #4b5563;
+  font-style: italic;
+  padding-left: 0.75rem;
 }
