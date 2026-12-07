@@ -110,3 +110,7 @@ export function setupTodoClicks() {
     displayTodos();
   });
 }
+
+export function getSelectedProjectId() {
+  return selectedProjectId;
+}

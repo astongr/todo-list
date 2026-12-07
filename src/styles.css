@@ -94,7 +94,8 @@ body {
   gap: 1rem;
 }
 
-#project-form {
+#project-form,
+#todo-form {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -118,6 +119,21 @@ dialog {
 
 dialog::backdrop {
   background: rgb(0 0 0 / 0.5);
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid lightgray;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent-colour);
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 /* classes */
