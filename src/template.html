@@ -10,8 +10,46 @@
       <nav id="sidebar">
         <h2>Projects</h2>
         <ul id="projects-list"></ul>
+        <button id="create-project-button" class="primary-button">
+          Create Project
+        </button>
       </nav>
-      <main id="main"></main>
+      <main id="main">
+        <div id="todos-view"></div>
+        <button id="create-todo-button" class="primary-button">
+          Create Todo
+        </button>
+      </main>
     </div>
+    <dialog id="project-dialog">
+      <form id="project-form">
+        <label for="project-title">Project name</label>
+        <input type="text" id="project-title" name="title" required />
+        <button type="submit" class="primary-button">Add Project</button>
+        <button type="button" id="project-cancel-button" class="primary-button">
+          Cancel
+        </button>
+      </form>
+    </dialog>
+    <dialog id="todo-dialog">
+      <form id="todo-form">
+        <label for="todo-title">Todo name</label>
+        <input type="text" id="todo-title" name="title" required />
+        <label for="todo-description">Description</label>
+        <textarea id="todo-description" name="description"></textarea>
+        <label for="todo-date">Due date</label>
+        <input type="date" id="todo-date" name="due-date" />
+        <label for="todo-priority">Priority</label>
+        <select id="todo-priority" name="priority">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button type="submit" class="primary-button">Add Todo</button>
+        <button type="button" id="todo-cancel-button" class="primary-button">
+          Cancel
+        </button>
+      </form>
+    </dialog>
   </body>
 </html>

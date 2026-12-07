@@ -71,18 +71,18 @@ export function createTodoListing(todo) {
 }
 
 export function displayTodos() {
-  const mainSection = document.getElementById("main");
-  mainSection.innerHTML = "";
+  const todosView = document.getElementById("todos-view");
+  todosView.innerHTML = "";
   const selectedProject = findProject(selectedProjectId);
   const projectHeading = document.createElement("h2");
   projectHeading.textContent = selectedProject.title;
-  mainSection.appendChild(projectHeading);
+  todosView.appendChild(projectHeading);
   const selectedProjectTodos = getTodos(selectedProjectId);
   if (selectedProjectTodos.length === 0) {
     const emptyMessage = document.createElement("p");
     emptyMessage.textContent = "No todos in this project yet";
     emptyMessage.classList.add("empty-message");
-    mainSection.appendChild(emptyMessage);
+    todosView.appendChild(emptyMessage);
     return;
   }
   const todoList = document.createElement("ul");
@@ -91,7 +91,7 @@ export function displayTodos() {
     const newTodo = createTodoListing(todo);
     todoList.appendChild(newTodo);
   });
-  mainSection.appendChild(todoList);
+  todosView.appendChild(todoList);
 }
 
 export function setupTodoClicks() {
@@ -109,4 +109,8 @@ export function setupTodoClicks() {
     saveProjects();
     displayTodos();
   });
+}
+
+export function getSelectedProjectId() {
+  return selectedProjectId;
 }

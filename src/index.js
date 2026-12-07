@@ -7,6 +7,7 @@ import {
   setupProjectClicks,
   setupTodoClicks,
 } from "./display.js";
+import { setupProjectForm, setupTodoForm } from "./forms.js";
 
 loadProjects();
 createInbox();
@@ -14,4 +15,6 @@ displayProjects();
 displayTodos();
 setupProjectClicks();
 setupTodoClicks();
+setupProjectForm();
+setupTodoForm();
 console.log("index.js loaded");
