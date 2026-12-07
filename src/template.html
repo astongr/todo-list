@@ -45,11 +45,25 @@
           <option value="medium" selected>Medium</option>
           <option value="low">Low</option>
         </select>
-        <button type="submit" class="primary-button">Add Todo</button>
+        <button type="submit" class="primary-button" id="todo-submit-button">
+          Add Todo
+        </button>
         <button type="button" id="todo-cancel-button" class="primary-button">
           Cancel
         </button>
       </form>
+    </dialog>
+    <dialog id="confirm-dialog">
+      <p id="confirm-message">Delete this todo?</p>
+      <button
+        type="button"
+        id="confirm-delete-button"
+        class="primary-button danger-button">
+        Delete
+      </button>
+      <button type="button" id="confirm-cancel-button" class="primary-button">
+        Cancel
+      </button>
     </dialog>
   </body>
 </html>

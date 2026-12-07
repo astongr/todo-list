@@ -66,6 +66,26 @@ export function createTodoListing(todo) {
     todoRow.appendChild(dueDateHolder);
   }
   todoRow.dataset.id = todo.id;
+  const todoDetails = document.createElement("div");
+  const descriptionWrapper = document.createElement("p");
+  descriptionWrapper.textContent = todo.description;
+  descriptionWrapper.classList.add("todo-description");
+  const editButton = document.createElement("button");
+  editButton.textContent = "Edit Todo";
+  editButton.classList.add("edit-button", "primary-button", "small-button");
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete Todo";
+  deleteButton.classList.add(
+    "delete-button",
+    "primary-button",
+    "danger-button",
+    "small-button",
+  );
+  todoDetails.appendChild(descriptionWrapper);
+  todoDetails.classList.add("todo-details");
+  todoDetails.appendChild(editButton);
+  todoDetails.appendChild(deleteButton);
+  todoRow.appendChild(todoDetails);
 
   return todoRow;
 }
@@ -108,6 +128,15 @@ export function setupTodoClicks() {
     foundTodo.toggleComplete();
     saveProjects();
     displayTodos();
+  });
+
+  main.addEventListener("click", function (e) {
+    if (e.target.type === "checkbox") return;
+    const selectedRow = e.target.closest("li");
+    if (!selectedRow) return;
+    if (e.target.closest(".todo-details")) return;
+    //toggling expanded class on and off for descriptions
+    selectedRow.classList.toggle("expanded");
   });
 }
 

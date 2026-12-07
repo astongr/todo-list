@@ -49,6 +49,15 @@ body {
   list-style: none;
 }
 
+#todo-list li {
+  padding: 0.75rem;
+  border-bottom: 1px solid rgb(0 0 0 / 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
 #card {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -86,14 +95,6 @@ body {
   margin-bottom: 1rem;
 }
 
-#todo-list li {
-  padding: 0.75rem;
-  border-bottom: 1px solid rgb(0 0 0 / 0.1);
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
 #project-form,
 #todo-form {
   display: flex;
@@ -108,6 +109,14 @@ body {
 #create-project-button {
   margin-top: auto;
   align-self: center;
+}
+
+#confirm-message {
+  margin-bottom: 1rem;
+}
+
+#confirm-delete-button {
+  margin-right: 0.75rem;
 }
 
 dialog {
@@ -194,8 +203,38 @@ input[type="checkbox"] {
     box-shadow 0.2s;
 }
 
+.danger-button {
+  background-color: #dc2626;
+}
+
 .primary-button:hover,
 .primary-button:focus-visible {
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgb(124 58 237 / 0.4);
+}
+
+.small-button {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+}
+
+.danger-button:hover,
+.danger-button:focus-visible {
+  box-shadow: 0 4px 16px rgb(220 38 38 / 0.4);
+}
+
+.todo-details {
+  flex-basis: 100%;
+  display: none;
+  padding-top: 0.75rem;
+}
+
+.expanded .todo-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.todo-description {
+  flex-basis: 100%;
 }
