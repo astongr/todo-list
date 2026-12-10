@@ -145,6 +145,16 @@ input[type="checkbox"] {
   height: 1.1rem;
 }
 
+#project-title:focus,
+#todo-title:focus,
+#todo-description:focus,
+#todo-date:focus,
+#todo-priority:focus {
+  border-color: var(--accent-colour);
+  box-shadow: 0 4px 16px rgb(124 58 237 / 0.4);
+  outline: none;
+}
+
 /* classes */
 
 .todo-title {
