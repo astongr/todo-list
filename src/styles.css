@@ -152,6 +152,7 @@ input[type="checkbox"] {
 #todo-priority:focus {
   border-color: var(--accent-colour);
   box-shadow: 0 4px 16px rgb(124 58 237 / 0.4);
+  outline: none;
 }
 
 /* classes */
